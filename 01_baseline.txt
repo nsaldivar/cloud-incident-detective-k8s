@@ -1,0 +1,59 @@
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/pedidos        2/2     2            2           35d
+deployment.apps/pedidos-db     1/1     1            1           35d
+deployment.apps/productos      2/2     2            2           35d
+deployment.apps/productos-db   1/1     1            1           35d
+deployment.apps/usuarios       2/2     2            2           35d
+deployment.apps/usuarios-db    1/1     1            1           35d
+
+NAME                                READY   STATUS    RESTARTS        AGE
+pod/pedidos-54568d465f-d9kzr        1/1     Running   2 (9m46s ago)   35d
+pod/pedidos-54568d465f-qknnm        1/1     Running   1 (9m46s ago)   35d
+pod/pedidos-db-754565fcf-wfbwh      1/1     Running   2 (9m46s ago)   35d
+pod/productos-57b787c4fc-bqnk8      1/1     Running   2 (9m46s ago)   35d
+pod/productos-57b787c4fc-ngwhc      1/1     Running   2 (9m46s ago)   35d
+pod/productos-db-6c5b764c6f-4nnkq   1/1     Running   2 (9m46s ago)   35d
+pod/usuarios-688598db79-kp2k8       1/1     Running   1 (9m46s ago)   35d
+pod/usuarios-688598db79-z469r       1/1     Running   2 (9m46s ago)   35d
+pod/usuarios-db-5bb486b549-6jhg9    1/1     Running   2 (9m46s ago)   35d
+
+NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/pedidos        NodePort    10.99.254.229    <none>        3003:31003/TCP   35d
+service/pedidos-db     ClusterIP   10.101.184.126   <none>        5432/TCP         35d
+service/productos      NodePort    10.105.106.20    <none>        3002:31002/TCP   35d
+service/productos-db   ClusterIP   10.97.127.11     <none>        5432/TCP         35d
+service/usuarios       NodePort    10.98.94.117     <none>        3001:31001/TCP   35d
+service/usuarios-db    ClusterIP   10.105.18.116    <none>        5432/TCP         35d
+== 3001
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 37
+ETag: W/"25-uouVMaUoxiKK0qQdIxCjJ93oJUU"
+Date: Mon, 30 Nov 2026 18:13:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"usuarios"}
+== 3002
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 38
+ETag: W/"26-S8tSv1beyZ9deQunEFdkiKVMno4"
+Date: Mon, 30 Nov 2026 18:13:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"productos"}
+== 3003
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+ETag: W/"24-qUahKiYZdV/CjDEdswH+Sv3kHHU"
+Date: Mon, 30 Nov 2026 18:13:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"pedidos"}

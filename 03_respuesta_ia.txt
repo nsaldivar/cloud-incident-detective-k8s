@@ -1,0 +1,166 @@
+Análisis SRE: Incidente en Kubernetes – Microservicio de pedidos
+Incidente: servicio no disponible
+ Causa raíz no confirmada
+
+1. Servicio afectado
+El servicio afectado es pedidos, desplegado en Kubernetes dentro del namespace microservicios.
+- Microservicio: pedidos.
+- Puerto: 3003/TCP.
+- Deployment: pedidos.
+- Base de datos asociada: pedidos-db.
+- Servicios dependientes: usuarios:3001 y productos:3002.
+2. Síntomas observados
+1. El endpoint /health de pedidos falla por timeout de conexión.
+2. Los servicios usuarios y productos continúan respondiendo HTTP 200 OK.
+3. El Deployment pedidos pasó de 2/2 a 0/0 réplicas.
+4. No existe ningún Pod correspondiente al microservicio pedidos.
+5. El Service pedidos no tiene endpoints (<none>).
+6. El Deployment presenta eventos de escalado hacia cero réplicas.
+7. El comando kubectl logs no puede obtener registros porque no consigue acceder al Pod.
+8. El port-forward falla porque el namespace de red del contenedor ya está cerrado.
+Interpretación SRE: el problema principal no es un error HTTP generado por la aplicación, sino la ausencia de instancias disponibles del microservicio. Kubernetes no tiene ningún Pod al cual dirigir las solicitudes.
+3. Hipótesis ordenadas
+Hipótesis 1. El Deployment fue escalado manualmente a cero réplicas
+Prioridad alta
+Es la hipótesis que mejor coincide con las evidencias disponibles.
+
+Evidencia que la apoya:
+- Replicas: 0 desired | 0 updated | 0 total.
+- Evento: Scaled down replica set ... from 2 to 0.
+- Los dos Pods de pedidos fueron eliminados.
+- No existe ningún Pod pedidos-*.
+- El Service no tiene endpoints.
+Evidencia que la contradice o limita:
+- No se dispone de información sobre quién ejecutó el escalado.
+- No se ha demostrado que haya sido una acción manual.
+- Tampoco se conoce si algún proceso automatizado modificó las réplicas.
+Hipótesis 2. Una automatización o controlador modificó las réplicas
+Prioridad media
+Algún proceso externo pudo haber cambiado el número de réplicas del Deployment a cero.
+
+Evidencia que la apoya:
+- El Deployment pasó de dos réplicas a cero.
+- Kubernetes registró una operación de escalado.
+- No existe ningún HPA en el namespace, por lo que no hay evidencia de un HPA convencional que explique el cambio.
+Evidencia que la contradice o limita:
+- No hay registros de auditoría que identifiquen al controlador o usuario responsable.
+- No se ha comprobado la existencia de GitOps, pipelines CI/CD, CronJobs u otros operadores.
+Hipótesis 3. Fallo del clúster o del controlador de Kubernetes
+Prioridad baja
+Podría existir algún problema de infraestructura o de los controladores que administran los recursos.
+
+Evidencia que la apoya:
+- El port-forward informa que el namespace de red del sandbox está cerrado.
+- Los Pods de pedidos fueron terminados.
+Evidencia que la contradice:
+- Los demás microservicios continúan funcionando.
+- Las eliminaciones de los Pods aparecen como eventos normales (Killing y SuccessfulDelete).
+- El Deployment registra un escalado explícito de dos a cero réplicas.
+Conclusión: no hay evidencia suficiente para atribuir el incidente a una caída del clúster. El escalado a cero es una explicación mucho más directa.
+4. Comandos kubectl seguros de solo lectura
+Los siguientes comandos permiten investigar sin modificar recursos del clúster.
+
+A. Revisar el estado del Deployment
+kubectl get deployment pedidos -n microservicios -o yaml
+
+
+Permite comprobar:
+- Número de réplicas deseadas.
+- Estado del Deployment.
+- Anotaciones.
+- Historial de cambios disponible en el objeto.
+B. Revisar los ReplicaSets
+kubectl get rs -n microservicios -l app=pedidos -o wide
+
+
+Permite identificar si existen ReplicaSets anteriores y cuántas réplicas tienen.
+
+C. Revisar los eventos del namespace
+kubectl get events -n microservicios \
+  --sort-by=.metadata.creationTimestamp
+
+
+Permite investigar cuándo ocurrió el escalado y qué eventos lo acompañaron.
+
+D. Revisar el historial de despliegues
+kubectl rollout history deployment/pedidos \
+  -n microservicios
+
+
+Permite consultar las revisiones registradas del Deployment, si existen.
+
+E. Revisar el estado del Service y sus endpoints
+kubectl describe svc pedidos -n microservicios
+
+
+kubectl get endpoints pedidos -n microservicios -o yaml
+
+
+Permite verificar si existen Pods asociados al servicio.
+
+F. Buscar procesos automatizados
+kubectl get cronjobs,jobs -n microservicios
+
+
+kubectl get hpa -n microservicios
+
+
+Permite comprobar si existen CronJobs o HPA que puedan formar parte del escenario.
+
+G. Revisar los registros de auditoría
+
+Si el clúster tiene habilitado el audit logging, revisar los registros del API Server buscando operaciones patch o update sobre:
+- deployments/pedidos.
+- replicasets.
+- Cambios en spec.replicas.
+Esto permitiría identificar al usuario, servicio o proceso que modificó las réplicas.
+5. Acción de recuperación propuesta
+Recuperación propuesta
+La primera acción sería restaurar las dos réplicas originales del microservicio pedidos, siempre que se confirme que esa es la configuración esperada.
+
+Paso 1. Verificar que la imagen pedidos:v1, las variables de entorno y la configuración de conexión a PostgreSQL sean correctas.
+
+Paso 2. Si se confirma que el escalado a cero fue accidental, ejecutar:
+kubectl scale deployment pedidos \
+  --replicas=2 \
+  -n microservicios
+
+
+Paso 3. Comprobar el estado de los Pods:
+kubectl get pods -n microservicios -w
+
+
+Paso 4. Verificar el Deployment:
+kubectl rollout status deployment/pedidos \
+  -n microservicios
+
+
+Paso 5. Comprobar los endpoints:
+kubectl get endpoints pedidos -n microservicios
+
+
+Paso 6. Validar el endpoint /health desde el entorno correspondiente y comprobar la conectividad con:
+- pedidos-db:5432.
+- usuarios:3001.
+- productos:3002.
+Si los Pods no llegan a estar Ready, revisar sus eventos y logs antes de realizar otros cambios.
+
+Importante: no se recomienda reiniciar PostgreSQL ni modificar sus credenciales, porque no existe evidencia de que la base de datos sea la causa del incidente.
+6. Información insuficiente y conclusión final
+Hay información que todavía falta para confirmar la causa raíz:
+Información faltante	¿Para qué sirve?
+Logs de auditoría del API Server	Identificar quién escaló a cero.
+Historial de GitOps o CI/CD	Identificar cambios automatizados.
+Configuración anterior del Deployment	Confirmar las dos réplicas esperadas.
+Logs previos de pedidos	Detectar posibles errores de aplicación.
+Estado de PostgreSQL	Confirmar su disponibilidad y conectividad.
+
+Conclusión SRE:
+
+El incidente afecta exclusivamente al microservicio pedidos. La evidencia demuestra que su Deployment fue escalado de dos a cero réplicas, provocando la eliminación de sus Pods y dejando al Service sin endpoints. Los otros dos microservicios y sus bases de datos permanecen operativos según las evidencias presentadas.
+
+La causa raíz todavía no puede confirmarse, porque no se conoce qué usuario, controlador o automatización ejecutó el escalado.
+
+La recuperación propuesta es restablecer las dos réplicas originales, validar la disponibilidad del servicio y posteriormente investigar los registros de auditoría para evitar que vuelva a ocurrir.
+
+Recomendación preventiva: implementar alertas cuando un Deployment crítico pase a cero réplicas, monitoreo de disponibilidad mediante Prometheus y Grafana, y auditoría de cambios en los recursos de Kubernetes.

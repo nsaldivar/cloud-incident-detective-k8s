@@ -1,0 +1,31 @@
+### RECUPERACION Mon Nov 30 18:30:34 UTC 2026
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/pedidos        2/2     2            2           35d
+deployment.apps/pedidos-db     1/1     1            1           35d
+deployment.apps/productos      2/2     2            2           35d
+deployment.apps/productos-db   1/1     1            1           35d
+deployment.apps/usuarios       2/2     2            2           35d
+deployment.apps/usuarios-db    1/1     1            1           35d
+
+NAME                                READY   STATUS    RESTARTS      AGE
+pod/pedidos-54568d465f-blxhp        1/1     Running   0             54s
+pod/pedidos-54568d465f-tvsfx        1/1     Running   0             54s
+pod/pedidos-db-754565fcf-wfbwh      1/1     Running   2 (29m ago)   35d
+pod/productos-57b787c4fc-bqnk8      1/1     Running   2 (29m ago)   35d
+pod/productos-57b787c4fc-ngwhc      1/1     Running   2 (29m ago)   35d
+pod/productos-db-6c5b764c6f-4nnkq   1/1     Running   2 (29m ago)   35d
+pod/usuarios-688598db79-kp2k8       1/1     Running   1 (29m ago)   35d
+pod/usuarios-688598db79-z469r       1/1     Running   2 (29m ago)   35d
+pod/usuarios-db-5bb486b549-6jhg9    1/1     Running   2 (29m ago)   35d
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS                           AGE
+pedidos   10.244.0.17:3003,10.244.0.18:3003   35d
+== 3001
+HTTP/1.1 200 OK
+{"status":"OK","servicio":"usuarios"}
+== 3002
+HTTP/1.1 200 OK
+{"status":"OK","servicio":"productos"}
+== 3003
+HTTP/1.1 200 OK
+{"status":"OK","servicio":"pedidos"}

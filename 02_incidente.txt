@@ -1,0 +1,114 @@
+### HEALTH Mon Nov 30 18:14:28 UTC 2026
+== 3001
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 37
+ETag: W/"25-uouVMaUoxiKK0qQdIxCjJ93oJUU"
+Date: Mon, 30 Nov 2026 18:14:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"usuarios"}
+== 3002
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 38
+ETag: W/"26-S8tSv1beyZ9deQunEFdkiKVMno4"
+Date: Mon, 30 Nov 2026 18:14:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"productos"}
+== 3003
+FALLO conexión 3003
+
+### GET
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/pedidos        0/0     0            0           35d
+deployment.apps/pedidos-db     1/1     1            1           35d
+deployment.apps/productos      2/2     2            2           35d
+deployment.apps/productos-db   1/1     1            1           35d
+deployment.apps/usuarios       2/2     2            2           35d
+deployment.apps/usuarios-db    1/1     1            1           35d
+
+NAME                                READY   STATUS    RESTARTS      AGE
+pod/pedidos-db-754565fcf-wfbwh      1/1     Running   2 (13m ago)   35d
+pod/productos-57b787c4fc-bqnk8      1/1     Running   2 (13m ago)   35d
+pod/productos-57b787c4fc-ngwhc      1/1     Running   2 (13m ago)   35d
+pod/productos-db-6c5b764c6f-4nnkq   1/1     Running   2 (13m ago)   35d
+pod/usuarios-688598db79-kp2k8       1/1     Running   1 (13m ago)   35d
+pod/usuarios-688598db79-z469r       1/1     Running   2 (13m ago)   35d
+pod/usuarios-db-5bb486b549-6jhg9    1/1     Running   2 (13m ago)   35d
+### DESCRIBE
+Name:                   pedidos
+Namespace:              microservicios
+CreationTimestamp:      Mon, 26 Oct 2026 12:10:46 -0500
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=pedidos
+Replicas:               0 desired | 0 updated | 0 total | 0 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=pedidos
+  Containers:
+   pedidos:
+    Image:      pedidos:v1
+    Port:       3003/TCP
+    Host Port:  0/TCP
+    Environment:
+      PORT:           3003
+      DB_HOST:        pedidos-db
+      DB_PORT:        5432
+      DB_NAME:        pedidos_db
+      DB_USER:        <set to the key 'pedidos-user' in secret 'db-credentials'>      Optional: false
+      DB_PASSWORD:    <set to the key 'pedidos-password' in secret 'db-credentials'>  Optional: false
+      USUARIOS_URL:   http://usuarios:3001
+      PRODUCTOS_URL:  http://productos:3002
+    Mounts:           <none>
+  Volumes:            <none>
+  Node-Selectors:     <none>
+  Tolerations:        <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Progressing    True    NewReplicaSetAvailable
+  Available      True    MinimumReplicasAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   pedidos-54568d465f (0/0 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  47s   deployment-controller  Scaled down replica set pedidos-54568d465f from 2 to 0
+### ENDPOINTS
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS   AGE
+pedidos   <none>      35d
+### HPA
+No resources found in microservicios namespace.
+### EVENTS
+13m         Normal   Pulled              pod/pedidos-54568d465f-qknnm        Container image "pedidos:v1" already present on machine and can be accessed by the pod
+13m         Normal   Started             pod/productos-db-6c5b764c6f-4nnkq   Container started
+13m         Normal   Started             pod/usuarios-688598db79-kp2k8       Container started
+13m         Normal   Started             pod/pedidos-54568d465f-d9kzr        Container started
+13m         Normal   Started             pod/usuarios-db-5bb486b549-6jhg9    Container started
+13m         Normal   Pulled              pod/pedidos-db-754565fcf-wfbwh      Container image "postgres:16" already present on machine and can be accessed by the pod
+13m         Normal   Created             pod/usuarios-688598db79-z469r       Container created
+13m         Normal   Created             pod/pedidos-db-754565fcf-wfbwh      Container created
+13m         Normal   Started             pod/pedidos-db-754565fcf-wfbwh      Container started
+13m         Normal   Started             pod/productos-57b787c4fc-ngwhc      Container started
+13m         Normal   Created             pod/pedidos-54568d465f-qknnm        Container created
+13m         Normal   Created             pod/productos-57b787c4fc-ngwhc      Container created
+13m         Normal   Started             pod/usuarios-688598db79-z469r       Container started
+13m         Normal   Started             pod/productos-57b787c4fc-bqnk8      Container started
+13m         Normal   Started             pod/pedidos-54568d465f-qknnm        Container started
+48s         Normal   Killing             pod/pedidos-54568d465f-qknnm        Stopping container pedidos
+48s         Normal   SuccessfulDelete    replicaset/pedidos-54568d465f       Deleted pod: pedidos-54568d465f-qknnm
+48s         Normal   Killing             pod/pedidos-54568d465f-d9kzr        Stopping container pedidos
+48s         Normal   SuccessfulDelete    replicaset/pedidos-54568d465f       Deleted pod: pedidos-54568d465f-d9kzr
+48s         Normal   ScalingReplicaSet   deployment/pedidos                  Scaled down replica set pedidos-54568d465f from 2 to 0
+### LOGS
+error: timed out waiting for the condition

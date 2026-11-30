@@ -1,0 +1,55 @@
+Actúa como ingeniero SRE. Analiza una aplicación cloud desplegada en Kubernetes con tres
+microservicios (Deployments y Services): usuarios en 3001, productos en 3002 y pedidos en 3003.
+Cada uno tiene además su base de datos PostgreSQL en un Deployment aparte (usuarios-db,
+productos-db, pedidos-db). Namespace: microservicios.
+
+EVIDENCIAS:
+--- Línea base (18:13 UTC): los 3 /health respondían 200 OK; los 3 Deployments estaban 2/2.
+
+--- Health (18:14:28 UTC)
+3001: HTTP/1.1 200 OK {"status":"OK","servicio":"usuarios"}
+3002: HTTP/1.1 200 OK {"status":"OK","servicio":"productos"}
+3003: FALLO de conexión (curl, timeout 5 s)
+
+--- kubectl get deployments,pods
+deployment.apps/pedidos        0/0   0   0   35d
+deployment.apps/pedidos-db     1/1   1   1   35d
+deployment.apps/productos      2/2   2   2   35d
+deployment.apps/productos-db   1/1   1   1   35d
+deployment.apps/usuarios       2/2   2   2   35d
+deployment.apps/usuarios-db    1/1   1   1   35d
+pods: pedidos-db 1/1 Running; productos x2 Running; productos-db Running;
+usuarios x2 Running; usuarios-db Running. No existe ningún pod pedidos-*.
+
+--- kubectl describe deployment pedidos (extracto)
+Selector: app=pedidos
+Replicas: 0 desired | 0 updated | 0 total | 0 available | 0 unavailable
+Image: pedidos:v1   Port: 3003/TCP
+Env: DB_HOST=pedidos-db, DB_PORT=5432, DB_USER/DB_PASSWORD=[REDACTADO],
+     USUARIOS_URL=http://usuarios:3001, PRODUCTOS_URL=http://productos:3002
+Conditions: Progressing True NewReplicaSetAvailable; Available True MinimumReplicasAvailable
+NewReplicaSet: pedidos-54568d465f (0/0 replicas created)
+Events: Normal ScalingReplicaSet 47s deployment-controller
+        Scaled down replica set pedidos-54568d465f from 2 to 0
+
+--- kubectl get endpoints pedidos
+pedidos   <none>
+
+--- kubectl get hpa
+No resources found in microservicios namespace.
+
+--- kubectl get events (últimos relevantes)
+13m Normal Started/Created/Pulled  (todos los pods, tras reinicio del clúster)
+48s Normal Killing           pod/pedidos-54568d465f-qknnm  Stopping container pedidos
+48s Normal SuccessfulDelete  replicaset/pedidos-54568d465f Deleted pod: pedidos-54568d465f-qknnm
+48s Normal Killing           pod/pedidos-54568d465f-d9kzr  Stopping container pedidos
+48s Normal SuccessfulDelete  replicaset/pedidos-54568d465f Deleted pod: pedidos-54568d465f-d9kzr
+48s Normal ScalingReplicaSet deployment/pedidos  Scaled down replica set pedidos-54568d465f from 2 to 0
+
+--- kubectl logs deployment/pedidos --tail=50
+error: timed out waiting for the condition
+
+Devuelve: 1) servicio afectado; 2) síntomas observados; 3) hasta tres hipótesis ordenadas;
+4) evidencia que apoya o contradice cada hipótesis; 5) comandos kubectl seguros de solo
+lectura para validarlas; 6) acción de recuperación propuesta. No inventes datos y señala la
+información insuficiente.
