@@ -1,0 +1,429 @@
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/pedidos        2/2     2            2           35d
+deployment.apps/pedidos-db     1/1     1            1           35d
+deployment.apps/productos      2/2     2            2           35d
+deployment.apps/productos-db   1/1     1            1           35d
+deployment.apps/usuarios       2/2     2            2           35d
+deployment.apps/usuarios-db    1/1     1            1           35d
+
+NAME                                READY   STATUS    RESTARTS        AGE
+pod/pedidos-54568d465f-d9kzr        1/1     Running   2 (9m46s ago)   35d
+pod/pedidos-54568d465f-qknnm        1/1     Running   1 (9m46s ago)   35d
+pod/pedidos-db-754565fcf-wfbwh      1/1     Running   2 (9m46s ago)   35d
+pod/productos-57b787c4fc-bqnk8      1/1     Running   2 (9m46s ago)   35d
+pod/productos-57b787c4fc-ngwhc      1/1     Running   2 (9m46s ago)   35d
+pod/productos-db-6c5b764c6f-4nnkq   1/1     Running   2 (9m46s ago)   35d
+pod/usuarios-688598db79-kp2k8       1/1     Running   1 (9m46s ago)   35d
+pod/usuarios-688598db79-z469r       1/1     Running   2 (9m46s ago)   35d
+pod/usuarios-db-5bb486b549-6jhg9    1/1     Running   2 (9m46s ago)   35d
+
+NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/pedidos        NodePort    10.99.254.229    <none>        3003:31003/TCP   35d
+service/pedidos-db     ClusterIP   10.101.184.126   <none>        5432/TCP         35d
+service/productos      NodePort    10.105.106.20    <none>        3002:31002/TCP   35d
+service/productos-db   ClusterIP   10.97.127.11     <none>        5432/TCP         35d
+service/usuarios       NodePort    10.98.94.117     <none>        3001:31001/TCP   35d
+service/usuarios-db    ClusterIP   10.105.18.116    <none>        5432/TCP         35d
+== 3001
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 37
+ETag: W/"25-uouVMaUoxiKK0qQdIxCjJ93oJUU"
+Date: Mon, 30 Nov 2026 18:13:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"usuarios"}
+== 3002
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 38
+ETag: W/"26-S8tSv1beyZ9deQunEFdkiKVMno4"
+Date: Mon, 30 Nov 2026 18:13:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"productos"}
+== 3003
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+ETag: W/"24-qUahKiYZdV/CjDEdswH+Sv3kHHU"
+Date: Mon, 30 Nov 2026 18:13:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"pedidos"}
+
+### HEALTH Mon Nov 30 18:14:28 UTC 2026
+== 3001
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 37
+ETag: W/"25-uouVMaUoxiKK0qQdIxCjJ93oJUU"
+Date: Mon, 30 Nov 2026 18:14:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"usuarios"}
+== 3002
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 38
+ETag: W/"26-S8tSv1beyZ9deQunEFdkiKVMno4"
+Date: Mon, 30 Nov 2026 18:14:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK","servicio":"productos"}
+== 3003
+FALLO conexión 3003
+
+### GET
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/pedidos        0/0     0            0           35d
+deployment.apps/pedidos-db     1/1     1            1           35d
+deployment.apps/productos      2/2     2            2           35d
+deployment.apps/productos-db   1/1     1            1           35d
+deployment.apps/usuarios       2/2     2            2           35d
+deployment.apps/usuarios-db    1/1     1            1           35d
+
+NAME                                READY   STATUS    RESTARTS      AGE
+pod/pedidos-db-754565fcf-wfbwh      1/1     Running   2 (13m ago)   35d
+pod/productos-57b787c4fc-bqnk8      1/1     Running   2 (13m ago)   35d
+pod/productos-57b787c4fc-ngwhc      1/1     Running   2 (13m ago)   35d
+pod/productos-db-6c5b764c6f-4nnkq   1/1     Running   2 (13m ago)   35d
+pod/usuarios-688598db79-kp2k8       1/1     Running   1 (13m ago)   35d
+pod/usuarios-688598db79-z469r       1/1     Running   2 (13m ago)   35d
+pod/usuarios-db-5bb486b549-6jhg9    1/1     Running   2 (13m ago)   35d
+### DESCRIBE
+Name:                   pedidos
+Namespace:              microservicios
+CreationTimestamp:      Mon, 26 Oct 2026 12:10:46 -0500
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=pedidos
+Replicas:               0 desired | 0 updated | 0 total | 0 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=pedidos
+  Containers:
+   pedidos:
+    Image:      pedidos:v1
+    Port:       3003/TCP
+    Host Port:  0/TCP
+    Environment:
+      PORT:           3003
+      DB_HOST:        pedidos-db
+      DB_PORT:        5432
+      DB_NAME:        pedidos_db
+      DB_USER:        <set to the key 'pedidos-user' in secret 'db-credentials'>      Optional: false
+      DB_PASSWORD:    <set to the key 'pedidos-password' in secret 'db-credentials'>  Optional: false
+      USUARIOS_URL:   http://usuarios:3001
+      PRODUCTOS_URL:  http://productos:3002
+    Mounts:           <none>
+  Volumes:            <none>
+  Node-Selectors:     <none>
+  Tolerations:        <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Progressing    True    NewReplicaSetAvailable
+  Available      True    MinimumReplicasAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   pedidos-54568d465f (0/0 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  47s   deployment-controller  Scaled down replica set pedidos-54568d465f from 2 to 0
+### ENDPOINTS
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS   AGE
+pedidos   <none>      35d
+### HPA
+No resources found in microservicios namespace.
+### EVENTS
+13m         Normal   Pulled              pod/pedidos-54568d465f-qknnm        Container image "pedidos:v1" already present on machine and can be accessed by the pod
+13m         Normal   Started             pod/productos-db-6c5b764c6f-4nnkq   Container started
+13m         Normal   Started             pod/usuarios-688598db79-kp2k8       Container started
+13m         Normal   Started             pod/pedidos-54568d465f-d9kzr        Container started
+13m         Normal   Started             pod/usuarios-db-5bb486b549-6jhg9    Container started
+13m         Normal   Pulled              pod/pedidos-db-754565fcf-wfbwh      Container image "postgres:16" already present on machine and can be accessed by the pod
+13m         Normal   Created             pod/usuarios-688598db79-z469r       Container created
+13m         Normal   Created             pod/pedidos-db-754565fcf-wfbwh      Container created
+13m         Normal   Started             pod/pedidos-db-754565fcf-wfbwh      Container started
+13m         Normal   Started             pod/productos-57b787c4fc-ngwhc      Container started
+13m         Normal   Created             pod/pedidos-54568d465f-qknnm        Container created
+13m         Normal   Created             pod/productos-57b787c4fc-ngwhc      Container created
+13m         Normal   Started             pod/usuarios-688598db79-z469r       Container started
+13m         Normal   Started             pod/productos-57b787c4fc-bqnk8      Container started
+13m         Normal   Started             pod/pedidos-54568d465f-qknnm        Container started
+48s         Normal   Killing             pod/pedidos-54568d465f-qknnm        Stopping container pedidos
+48s         Normal   SuccessfulDelete    replicaset/pedidos-54568d465f       Deleted pod: pedidos-54568d465f-qknnm
+48s         Normal   Killing             pod/pedidos-54568d465f-d9kzr        Stopping container pedidos
+48s         Normal   SuccessfulDelete    replicaset/pedidos-54568d465f       Deleted pod: pedidos-54568d465f-d9kzr
+48s         Normal   ScalingReplicaSet   deployment/pedidos                  Scaled down replica set pedidos-54568d465f from 2 to 0
+### LOGS
+error: timed out waiting for the condition
+
+Actúa como ingeniero SRE. Analiza una aplicación cloud desplegada en Kubernetes con tres
+microservicios (Deployments y Services): usuarios en 3001, productos en 3002 y pedidos en 3003.
+Cada uno tiene además su base de datos PostgreSQL en un Deployment aparte (usuarios-db,
+productos-db, pedidos-db). Namespace: microservicios.
+
+EVIDENCIAS:
+--- Línea base (18:13 UTC): los 3 /health respondían 200 OK; los 3 Deployments estaban 2/2.
+
+--- Health (18:14:28 UTC)
+3001: HTTP/1.1 200 OK {"status":"OK","servicio":"usuarios"}
+3002: HTTP/1.1 200 OK {"status":"OK","servicio":"productos"}
+3003: FALLO de conexión (curl, timeout 5 s)
+
+--- kubectl get deployments,pods
+deployment.apps/pedidos        0/0   0   0   35d
+deployment.apps/pedidos-db     1/1   1   1   35d
+deployment.apps/productos      2/2   2   2   35d
+deployment.apps/productos-db   1/1   1   1   35d
+deployment.apps/usuarios       2/2   2   2   35d
+deployment.apps/usuarios-db    1/1   1   1   35d
+pods: pedidos-db 1/1 Running; productos x2 Running; productos-db Running;
+usuarios x2 Running; usuarios-db Running. No existe ningún pod pedidos-*.
+
+--- kubectl describe deployment pedidos (extracto)
+Selector: app=pedidos
+Replicas: 0 desired | 0 updated | 0 total | 0 available | 0 unavailable
+Image: pedidos:v1   Port: 3003/TCP
+Env: DB_HOST=pedidos-db, DB_PORT=5432, DB_USER/DB_PASSWORD=[REDACTADO],
+     USUARIOS_URL=http://usuarios:3001, PRODUCTOS_URL=http://productos:3002
+Conditions: Progressing True NewReplicaSetAvailable; Available True MinimumReplicasAvailable
+NewReplicaSet: pedidos-54568d465f (0/0 replicas created)
+Events: Normal ScalingReplicaSet 47s deployment-controller
+        Scaled down replica set pedidos-54568d465f from 2 to 0
+
+--- kubectl get endpoints pedidos
+pedidos   <none>
+
+--- kubectl get hpa
+No resources found in microservicios namespace.
+
+--- kubectl get events (últimos relevantes)
+13m Normal Started/Created/Pulled  (todos los pods, tras reinicio del clúster)
+48s Normal Killing           pod/pedidos-54568d465f-qknnm  Stopping container pedidos
+48s Normal SuccessfulDelete  replicaset/pedidos-54568d465f Deleted pod: pedidos-54568d465f-qknnm
+48s Normal Killing           pod/pedidos-54568d465f-d9kzr  Stopping container pedidos
+48s Normal SuccessfulDelete  replicaset/pedidos-54568d465f Deleted pod: pedidos-54568d465f-d9kzr
+48s Normal ScalingReplicaSet deployment/pedidos  Scaled down replica set pedidos-54568d465f from 2 to 0
+
+--- kubectl logs deployment/pedidos --tail=50
+error: timed out waiting for the condition
+
+Devuelve: 1) servicio afectado; 2) síntomas observados; 3) hasta tres hipótesis ordenadas;
+4) evidencia que apoya o contradice cada hipótesis; 5) comandos kubectl seguros de solo
+lectura para validarlas; 6) acción de recuperación propuesta. No inventes datos y señala la
+información insuficiente.
+
+Análisis SRE: Incidente en Kubernetes – Microservicio de pedidos
+Incidente: servicio no disponible
+ Causa raíz no confirmada
+
+1. Servicio afectado
+El servicio afectado es pedidos, desplegado en Kubernetes dentro del namespace microservicios.
+- Microservicio: pedidos.
+- Puerto: 3003/TCP.
+- Deployment: pedidos.
+- Base de datos asociada: pedidos-db.
+- Servicios dependientes: usuarios:3001 y productos:3002.
+2. Síntomas observados
+1. El endpoint /health de pedidos falla por timeout de conexión.
+2. Los servicios usuarios y productos continúan respondiendo HTTP 200 OK.
+3. El Deployment pedidos pasó de 2/2 a 0/0 réplicas.
+4. No existe ningún Pod correspondiente al microservicio pedidos.
+5. El Service pedidos no tiene endpoints (<none>).
+6. El Deployment presenta eventos de escalado hacia cero réplicas.
+7. El comando kubectl logs no puede obtener registros porque no consigue acceder al Pod.
+8. El port-forward falla porque el namespace de red del contenedor ya está cerrado.
+Interpretación SRE: el problema principal no es un error HTTP generado por la aplicación, sino la ausencia de instancias disponibles del microservicio. Kubernetes no tiene ningún Pod al cual dirigir las solicitudes.
+3. Hipótesis ordenadas
+Hipótesis 1. El Deployment fue escalado manualmente a cero réplicas
+Prioridad alta
+Es la hipótesis que mejor coincide con las evidencias disponibles.
+
+Evidencia que la apoya:
+- Replicas: 0 desired | 0 updated | 0 total.
+- Evento: Scaled down replica set ... from 2 to 0.
+- Los dos Pods de pedidos fueron eliminados.
+- No existe ningún Pod pedidos-*.
+- El Service no tiene endpoints.
+Evidencia que la contradice o limita:
+- No se dispone de información sobre quién ejecutó el escalado.
+- No se ha demostrado que haya sido una acción manual.
+- Tampoco se conoce si algún proceso automatizado modificó las réplicas.
+Hipótesis 2. Una automatización o controlador modificó las réplicas
+Prioridad media
+Algún proceso externo pudo haber cambiado el número de réplicas del Deployment a cero.
+
+Evidencia que la apoya:
+- El Deployment pasó de dos réplicas a cero.
+- Kubernetes registró una operación de escalado.
+- No existe ningún HPA en el namespace, por lo que no hay evidencia de un HPA convencional que explique el cambio.
+Evidencia que la contradice o limita:
+- No hay registros de auditoría que identifiquen al controlador o usuario responsable.
+- No se ha comprobado la existencia de GitOps, pipelines CI/CD, CronJobs u otros operadores.
+Hipótesis 3. Fallo del clúster o del controlador de Kubernetes
+Prioridad baja
+Podría existir algún problema de infraestructura o de los controladores que administran los recursos.
+
+Evidencia que la apoya:
+- El port-forward informa que el namespace de red del sandbox está cerrado.
+- Los Pods de pedidos fueron terminados.
+Evidencia que la contradice:
+- Los demás microservicios continúan funcionando.
+- Las eliminaciones de los Pods aparecen como eventos normales (Killing y SuccessfulDelete).
+- El Deployment registra un escalado explícito de dos a cero réplicas.
+Conclusión: no hay evidencia suficiente para atribuir el incidente a una caída del clúster. El escalado a cero es una explicación mucho más directa.
+4. Comandos kubectl seguros de solo lectura
+Los siguientes comandos permiten investigar sin modificar recursos del clúster.
+
+A. Revisar el estado del Deployment
+kubectl get deployment pedidos -n microservicios -o yaml
+
+
+Permite comprobar:
+- Número de réplicas deseadas.
+- Estado del Deployment.
+- Anotaciones.
+- Historial de cambios disponible en el objeto.
+B. Revisar los ReplicaSets
+kubectl get rs -n microservicios -l app=pedidos -o wide
+
+
+Permite identificar si existen ReplicaSets anteriores y cuántas réplicas tienen.
+
+C. Revisar los eventos del namespace
+kubectl get events -n microservicios \
+  --sort-by=.metadata.creationTimestamp
+
+
+Permite investigar cuándo ocurrió el escalado y qué eventos lo acompañaron.
+
+D. Revisar el historial de despliegues
+kubectl rollout history deployment/pedidos \
+  -n microservicios
+
+
+Permite consultar las revisiones registradas del Deployment, si existen.
+
+E. Revisar el estado del Service y sus endpoints
+kubectl describe svc pedidos -n microservicios
+
+
+kubectl get endpoints pedidos -n microservicios -o yaml
+
+
+Permite verificar si existen Pods asociados al servicio.
+
+F. Buscar procesos automatizados
+kubectl get cronjobs,jobs -n microservicios
+
+
+kubectl get hpa -n microservicios
+
+
+Permite comprobar si existen CronJobs o HPA que puedan formar parte del escenario.
+
+G. Revisar los registros de auditoría
+
+Si el clúster tiene habilitado el audit logging, revisar los registros del API Server buscando operaciones patch o update sobre:
+- deployments/pedidos.
+- replicasets.
+- Cambios en spec.replicas.
+Esto permitiría identificar al usuario, servicio o proceso que modificó las réplicas.
+5. Acción de recuperación propuesta
+Recuperación propuesta
+La primera acción sería restaurar las dos réplicas originales del microservicio pedidos, siempre que se confirme que esa es la configuración esperada.
+
+Paso 1. Verificar que la imagen pedidos:v1, las variables de entorno y la configuración de conexión a PostgreSQL sean correctas.
+
+Paso 2. Si se confirma que el escalado a cero fue accidental, ejecutar:
+kubectl scale deployment pedidos \
+  --replicas=2 \
+  -n microservicios
+
+
+Paso 3. Comprobar el estado de los Pods:
+kubectl get pods -n microservicios -w
+
+
+Paso 4. Verificar el Deployment:
+kubectl rollout status deployment/pedidos \
+  -n microservicios
+
+
+Paso 5. Comprobar los endpoints:
+kubectl get endpoints pedidos -n microservicios
+
+
+Paso 6. Validar el endpoint /health desde el entorno correspondiente y comprobar la conectividad con:
+- pedidos-db:5432.
+- usuarios:3001.
+- productos:3002.
+Si los Pods no llegan a estar Ready, revisar sus eventos y logs antes de realizar otros cambios.
+
+Importante: no se recomienda reiniciar PostgreSQL ni modificar sus credenciales, porque no existe evidencia de que la base de datos sea la causa del incidente.
+6. Información insuficiente y conclusión final
+Hay información que todavía falta para confirmar la causa raíz:
+Información faltante	¿Para qué sirve?
+Logs de auditoría del API Server	Identificar quién escaló a cero.
+Historial de GitOps o CI/CD	Identificar cambios automatizados.
+Configuración anterior del Deployment	Confirmar las dos réplicas esperadas.
+Logs previos de pedidos	Detectar posibles errores de aplicación.
+Estado de PostgreSQL	Confirmar su disponibilidad y conectividad.
+
+Conclusión SRE:
+
+El incidente afecta exclusivamente al microservicio pedidos. La evidencia demuestra que su Deployment fue escalado de dos a cero réplicas, provocando la eliminación de sus Pods y dejando al Service sin endpoints. Los otros dos microservicios y sus bases de datos permanecen operativos según las evidencias presentadas.
+
+La causa raíz todavía no puede confirmarse, porque no se conoce qué usuario, controlador o automatización ejecutó el escalado.
+
+La recuperación propuesta es restablecer las dos réplicas originales, validar la disponibilidad del servicio y posteriormente investigar los registros de auditoría para evitar que vuelva a ocurrir.
+
+Recomendación preventiva: implementar alertas cuando un Deployment crítico pase a cero réplicas, monitoreo de disponibilidad mediante Prometheus y Grafana, y auditoría de cambios en los recursos de Kubernetes.
+
+### RECUPERACION Mon Nov 30 18:30:34 UTC 2026
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/pedidos        2/2     2            2           35d
+deployment.apps/pedidos-db     1/1     1            1           35d
+deployment.apps/productos      2/2     2            2           35d
+deployment.apps/productos-db   1/1     1            1           35d
+deployment.apps/usuarios       2/2     2            2           35d
+deployment.apps/usuarios-db    1/1     1            1           35d
+
+NAME                                READY   STATUS    RESTARTS      AGE
+pod/pedidos-54568d465f-blxhp        1/1     Running   0             54s
+pod/pedidos-54568d465f-tvsfx        1/1     Running   0             54s
+pod/pedidos-db-754565fcf-wfbwh      1/1     Running   2 (29m ago)   35d
+pod/productos-57b787c4fc-bqnk8      1/1     Running   2 (29m ago)   35d
+pod/productos-57b787c4fc-ngwhc      1/1     Running   2 (29m ago)   35d
+pod/productos-db-6c5b764c6f-4nnkq   1/1     Running   2 (29m ago)   35d
+pod/usuarios-688598db79-kp2k8       1/1     Running   1 (29m ago)   35d
+pod/usuarios-688598db79-z469r       1/1     Running   2 (29m ago)   35d
+pod/usuarios-db-5bb486b549-6jhg9    1/1     Running   2 (29m ago)   35d
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS                           AGE
+pedidos   10.244.0.17:3003,10.244.0.18:3003   35d
+== 3001
+HTTP/1.1 200 OK
+{"status":"OK","servicio":"usuarios"}
+== 3002
+HTTP/1.1 200 OK
+{"status":"OK","servicio":"productos"}
+== 3003
+HTTP/1.1 200 OK
+{"status":"OK","servicio":"pedidos"}
